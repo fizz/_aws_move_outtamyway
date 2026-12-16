@@ -1,4 +1,4 @@
-# _aws_move_outtamyway
+# aws-static-complete
 
 A zero-latency shell completer for the AWS CLI. Supports zsh and bash. No Python on tab. No network calls. No waiting.
 
@@ -89,15 +89,15 @@ For **zsh**:
 ```
 v=$(aws --version | sed -E 's|^aws-cli/([0-9.]+).*|\1|')
 mkdir -p ~/.zsh/completions
-curl -fL https://github.com/fizz/_aws_move_outtamyway/releases/download/$v/_aws_move_outtamyway \
-  -o ~/.zsh/completions/_aws_move_outtamyway
+curl -fL https://github.com/fizz/aws-static-complete/releases/download/$v/_aws_static_complete \
+  -o ~/.zsh/completions/_aws_static_complete
 ```
 
 Add to `.zshrc` after `compinit`:
 
 ```zsh
-autoload -Uz ~/.zsh/completions/_aws_move_outtamyway
-compdef _aws_move_outtamyway aws
+autoload -Uz ~/.zsh/completions/_aws_static_complete
+compdef _aws_static_complete aws
 ```
 
 For **bash**:
@@ -105,23 +105,25 @@ For **bash**:
 ```
 v=$(aws --version | sed -E 's|^aws-cli/([0-9.]+).*|\1|')
 mkdir -p ~/.bash_completion.d
-curl -fL https://github.com/fizz/_aws_move_outtamyway/releases/download/$v/_aws_move_outtamyway.bash \
-  -o ~/.bash_completion.d/_aws_move_outtamyway.bash
+curl -fL https://github.com/fizz/aws-static-complete/releases/download/$v/_aws_static_complete.bash \
+  -o ~/.bash_completion.d/_aws_static_complete.bash
 ```
 
 Add to `.bashrc`:
 
 ```bash
-source ~/.bash_completion.d/_aws_move_outtamyway.bash
+source ~/.bash_completion.d/_aws_static_complete.bash
 ```
 
 Open a new shell. `aws s3 [tab]` should be instant. After you upgrade the AWS CLI, run the download again. A release that does not exist yet (the CLI was released minutes ago) fails with a 404; use the previous version until it is published.
 
+This project was called `_aws_move_outtamyway` until AWS CLI 2.44.1. The releases up to 2.44.1 ship the files under that name, so for those versions download `_aws_move_outtamyway` and `_aws_move_outtamyway.bash`. If you installed the old name, remove its file and its `compdef` or `source` line when you switch to `_aws_static_complete`.
+
 ### From source (if you want to regenerate)
 
 ```
-git clone https://github.com/fizz/_aws_move_outtamyway.git
-cd _aws_move_outtamyway
+git clone https://github.com/fizz/aws-static-complete.git
+cd aws-static-complete
 make install
 ```
 

@@ -31,7 +31,9 @@ from changelog import notes, parse  # noqa: E402
 from src.generate import emit_bash, emit_zsh, load_catalog  # noqa: E402
 from src.ingest import aws_cli_versions, ingest, parse_version  # noqa: E402
 
-FILES = ("_aws_move_outtamyway", "_aws_move_outtamyway.bash")
+FILES = ("_aws_static_complete", "_aws_static_complete.bash")
+# Tags up to 2.44.1 hold the completer under the project's earlier name.
+FORMER_ZSH_FILE = "_aws_move_outtamyway"
 
 
 def git(*args: str) -> str:
@@ -51,12 +53,17 @@ def published() -> set[str]:
     return set(out.split())
 
 
+def zsh_completer(tag: str) -> str:
+    names = git("ls-tree", "--name-only", tag).split()
+    return git("show", f"{tag}:{FILES[0] if FILES[0] in names else FORMER_ZSH_FILE}")
+
+
 def release_notes(version: str, previous: str | None) -> str:
-    new = parse(git("show", f"{version}:_aws_move_outtamyway"))
+    new = parse(zsh_completer(version))
     if previous is None:
         ops = sum(len(v) for v in new.ops.values())
         return f"The completer for AWS CLI {version}, released {new.date}: {len(new.ops)} commands, {ops:,} subcommands.\n"
-    return notes(parse(git("show", f"{previous}:_aws_move_outtamyway")), new, previous, version)
+    return notes(parse(zsh_completer(previous)), new, previous, version)
 
 
 def publish(version: str, previous: str | None, latest: bool, dry_run: bool) -> None:

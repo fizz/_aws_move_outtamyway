@@ -50,8 +50,8 @@ def commit_version(version: str, released: str, zsh: str, bash: str, license_tex
         "mktree",
         input=(
             f"100644 blob {blob(license_text)}\tLICENSE\n"
-            f"100644 blob {blob(zsh.encode())}\t_aws_move_outtamyway\n"
-            f"100644 blob {blob(bash.encode())}\t_aws_move_outtamyway.bash\n"
+            f"100644 blob {blob(zsh.encode())}\t_aws_static_complete\n"
+            f"100644 blob {blob(bash.encode())}\t_aws_static_complete.bash\n"
         ).encode(),
     )
     parent = subprocess.run(["git", "-C", str(REPO), "rev-parse", "-q", "--verify", f"refs/heads/{BRANCH}"], capture_output=True, text=True).stdout.strip()

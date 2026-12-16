@@ -3,7 +3,7 @@ revision = 3
 requires-python = ">=3.12"
 
 [[package]]
-name = "aws-move-outtamyway"
+name = "aws-static-complete"
 version = "2.39.3"
 source = { editable = "." }
 dependencies = [

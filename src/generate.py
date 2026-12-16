@@ -179,7 +179,7 @@ def emit_zsh(catalog: dict) -> str:
     lines.append("")
 
     # The function
-    lines.append("_aws_move_outtamyway() {")
+    lines.append("_aws_static_complete() {")
     lines.append('  local curcontext="$curcontext" state line')
     lines.append("  typeset -A opt_args")
     lines.append("")
@@ -238,7 +238,7 @@ def emit_zsh(catalog: dict) -> str:
     lines.append("  esac")
     lines.append("}")
     lines.append("")
-    lines.append('_aws_move_outtamyway "$@"')
+    lines.append('_aws_static_complete "$@"')
     lines.append("")
 
     return "\n".join(lines)
@@ -288,7 +288,7 @@ def emit_bash(catalog: dict) -> str:
     lines.append("")
 
     # The completion function
-    lines.append("_aws_move_outtamyway() {")
+    lines.append("_aws_static_complete() {")
     lines.append('    local cur="${COMP_WORDS[COMP_CWORD]}"')
     lines.append('    local prev="${COMP_WORDS[COMP_CWORD-1]}"')
     lines.append("")
@@ -368,7 +368,7 @@ def emit_bash(catalog: dict) -> str:
     lines.append("    fi")
     lines.append("}")
     lines.append("")
-    lines.append("complete -F _aws_move_outtamyway aws")
+    lines.append("complete -F _aws_static_complete aws")
     lines.append("")
 
     return "\n".join(lines)
@@ -379,7 +379,7 @@ def main():
 
     parser = argparse.ArgumentParser(description="Generate shell completers from datalake catalog")
     parser.add_argument("--datalake", type=Path, default=Path("datalake/aws_api_catalog"))
-    parser.add_argument("--output", type=Path, default=Path("_aws_move_outtamyway"))
+    parser.add_argument("--output", type=Path, default=Path("_aws_static_complete"))
     parser.add_argument("--output-bash", type=Path, default=None)
     parser.add_argument("--aws-cli-version", help="AWS CLI version to generate. Default: the newest in the datalake.")
     args = parser.parse_args()
