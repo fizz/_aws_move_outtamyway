@@ -4,21 +4,21 @@
 set -e
 
 SCRIPT_DIR="${0:A:h}"
-COMPLETER="${SCRIPT_DIR}/../_aws_move_outtamyway"
+COMPLETER="${SCRIPT_DIR}/../_aws_static_complete"
 
 if [[ ! -f "$COMPLETER" ]]; then
-  echo "FAIL: _aws_move_outtamyway not found"
+  echo "FAIL: _aws_static_complete not found"
   exit 1
 fi
 
-# Source the file — the trailing _aws_move_outtamyway "$@" call will fail
+# Source the file — the trailing _aws_static_complete "$@" call will fail
 # in non-interactive mode (no _arguments builtin), so tolerate that.
 source "$COMPLETER" 2>/dev/null || true
 echo "PASS: sourced without error"
 
 # Function should be defined
-if ! typeset -f _aws_move_outtamyway > /dev/null 2>&1; then
-  echo "FAIL: function _aws_move_outtamyway not defined"
+if ! typeset -f _aws_static_complete > /dev/null 2>&1; then
+  echo "FAIL: function _aws_static_complete not defined"
   exit 1
 fi
 echo "PASS: function defined"

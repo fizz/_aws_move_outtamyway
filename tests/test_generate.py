@@ -74,7 +74,7 @@ def test_emit_zsh(tmp_path):
     # Must NOT contain #compdef
     assert "#compdef" not in output
     # Must contain the function name
-    assert "_aws_move_outtamyway()" in output
+    assert "_aws_static_complete()" in output
     # Must contain services
     assert "s3" in output
     assert "sts" in output
@@ -87,7 +87,7 @@ def test_emit_zsh(tmp_path):
     # Names the AWS CLI version it was generated from
     assert "# AWS CLI 2.39.3 | released 2026-10-30 | aws-cli ref: abc" in output
     # Must end with function call
-    assert output.strip().endswith('_aws_move_outtamyway "$@"')
+    assert output.strip().endswith('_aws_static_complete "$@"')
     # Must have wait subcommand for services with waiters
     assert "wait" in output
 
@@ -99,9 +99,9 @@ def test_emit_bash(tmp_path):
     output = emit_bash(catalog)
 
     # Must contain function definition
-    assert "_aws_move_outtamyway()" in output
+    assert "_aws_static_complete()" in output
     # Must contain complete registration
-    assert "complete -F _aws_move_outtamyway aws" in output
+    assert "complete -F _aws_static_complete aws" in output
     # Must contain services
     assert "s3" in output
     assert "sts" in output

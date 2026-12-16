@@ -14,24 +14,24 @@ $(DATALAKE):
 	$(MAKE) ingest
 
 generate: | $(DATALAKE)
-	uv run python src/generate.py --datalake $(DATALAKE) --output _aws_move_outtamyway --output-bash _aws_move_outtamyway.bash $(if $(VERSION),--aws-cli-version $(VERSION))
+	uv run python src/generate.py --datalake $(DATALAKE) --output _aws_static_complete --output-bash _aws_static_complete.bash $(if $(VERSION),--aws-cli-version $(VERSION))
 
-_aws_move_outtamyway _aws_move_outtamyway.bash:
+_aws_static_complete _aws_static_complete.bash:
 	$(MAKE) generate
 
-install: _aws_move_outtamyway _aws_move_outtamyway.bash
+install: _aws_static_complete _aws_static_complete.bash
 	mkdir -p $(FPATH_DIR)
-	cp _aws_move_outtamyway $(FPATH_DIR)/
+	cp _aws_static_complete $(FPATH_DIR)/
 	mkdir -p $(BASH_COMP_DIR)
-	cp _aws_move_outtamyway.bash $(BASH_COMP_DIR)/
+	cp _aws_static_complete.bash $(BASH_COMP_DIR)/
 	@echo "Zsh: add to .zshrc (after compinit):"
 	@echo "  fpath=($(FPATH_DIR) \$$fpath)"
-	@echo "  compdef _aws_move_outtamyway aws"
+	@echo "  compdef _aws_static_complete aws"
 	@echo ""
 	@echo "Bash: add to .bashrc:"
-	@echo "  source $(BASH_COMP_DIR)/_aws_move_outtamyway.bash"
+	@echo "  source $(BASH_COMP_DIR)/_aws_static_complete.bash"
 
-test: _aws_move_outtamyway
+test: _aws_static_complete
 	uv run pytest tests/ -v
 	zsh tests/test_completions.zsh
 
@@ -40,9 +40,9 @@ test: _aws_move_outtamyway
 changelog:
 	@test -n "$(PREV)" -a -n "$(VERSION)" || { echo "Set PREV and VERSION to two release tags, for example PREV=2.39.2 VERSION=2.39.3." >&2; exit 1; }
 	@mkdir -p .cache
-	@git show $(PREV):_aws_move_outtamyway > .cache/previous_completer
-	@git show $(VERSION):_aws_move_outtamyway > .cache/completer
+	@git show $(PREV):_aws_static_complete > .cache/previous_completer 2>/dev/null || git show $(PREV):_aws_move_outtamyway > .cache/previous_completer
+	@git show $(VERSION):_aws_static_complete > .cache/completer 2>/dev/null || git show $(VERSION):_aws_move_outtamyway > .cache/completer
 	@python3 scripts/changelog.py .cache/previous_completer .cache/completer --old-version $(PREV) --new-version $(VERSION)
 
 clean:
-	rm -rf datalake/ .cache/ _aws_move_outtamyway _aws_move_outtamyway.bash
+	rm -rf datalake/ .cache/ _aws_static_complete _aws_static_complete.bash
